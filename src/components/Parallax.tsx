@@ -82,7 +82,7 @@ export function HeroShapes() {
             width={768}
             height={768}
             loading="lazy"
-            className="animate-float absolute left-[6%] top-[58%] w-32 opacity-70 [animation-delay:-5s] md:w-44"
+            className="animate-float absolute -left-14 top-[72%] w-28 opacity-45 [animation-delay:-5s] md:w-40"
           />
         </div>
       </Parallax>
