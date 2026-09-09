@@ -74,7 +74,7 @@ export function HeroShapes() {
             alt=""
             width={1536}
             height={1536}
-            className="animate-float absolute -right-16 top-0 w-[34rem] max-w-[85vw] opacity-90 md:-right-10 md:w-[46rem]"
+            className="animate-float absolute -right-24 -top-20 w-[26rem] max-w-[80vw] opacity-60 md:-right-16 md:w-[34rem]"
           />
           <img
             src={orb}
@@ -82,7 +82,7 @@ export function HeroShapes() {
             width={768}
             height={768}
             loading="lazy"
-            className="animate-float absolute left-[6%] top-[58%] w-32 opacity-70 [animation-delay:-5s] md:w-44"
+            className="animate-float absolute -left-14 top-[72%] w-28 opacity-45 [animation-delay:-5s] md:w-40"
           />
         </div>
       </Parallax>
@@ -109,7 +109,7 @@ export function AmbientShapes({ dense = false }: { dense?: boolean }) {
           width={1536}
           height={1536}
           loading="lazy"
-          className={`animate-float absolute -right-24 bottom-0 w-72 opacity-${dense ? "40" : "25"} [animation-delay:-7s] md:w-[26rem]`}
+          className={`animate-float absolute -right-24 bottom-0 w-64 [animation-delay:-7s] md:w-[22rem] ${dense ? "opacity-40" : "opacity-25"}`}
         />
       </Parallax>
       <div className="absolute left-1/2 top-1/2 h-72 w-[40rem] max-w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/12 blur-[120px]" />
@@ -149,9 +149,12 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      data-visible={visible}
-      className={`reveal ${className}`}
-      style={{ animationDelay: `${delay}ms` }}
+      className={className}
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? "none" : "translate3d(0, 26px, 0)",
+        transition: `opacity 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform 0.7s cubic-bezier(0.16,1,0.3,1) ${delay}ms`,
+      }}
     >
       {children}
     </div>

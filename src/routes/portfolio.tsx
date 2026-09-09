@@ -80,23 +80,32 @@ function Portfolio() {
                 </p>
               </div>
               <div className="hairline mt-6" />
-              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {slots.map((slot, i) => (
-                  <Reveal key={slot.label} delay={i * 60}>
-                    <TiltCard strength={9} className="h-full p-3">
-                      <EmbedSlot
-                        label={slot.label}
-                        embedUrl={slot.embedUrl}
-                        aspect={slot.format === "Short-Form" ? "9 / 16" : "16 / 9"}
-                      />
-                      <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-3">
-                        <p className="text-xs font-semibold tracking-tight">{slot.format}</p>
-                        <span className="rounded-full border border-border px-2 py-0.5 text-[0.65rem] text-muted-foreground">
-                          Slot {i + 1}
-                        </span>
-                      </div>
-                    </TiltCard>
-                  </Reveal>
+              <div className="mt-8 grid items-start gap-5 lg:grid-cols-2">
+                {(["Long-Form", "Short-Form"] as const).map((format) => (
+                  <div
+                    key={format}
+                    className={`grid items-start gap-5 ${format === "Short-Form" ? "grid-cols-2" : "grid-cols-1"}`}
+                  >
+                    {slots
+                      .filter((s) => s.format === format)
+                      .map((slot, i) => (
+                        <Reveal key={slot.label} delay={i * 60}>
+                          <TiltCard strength={9} className="h-full p-3">
+                            <EmbedSlot
+                              label={slot.label}
+                              embedUrl={slot.embedUrl}
+                              aspect={format === "Short-Form" ? "9 / 16" : "16 / 9"}
+                            />
+                            <div className="flex items-center justify-between gap-2 px-1 pb-1 pt-3">
+                              <p className="text-xs font-semibold tracking-tight">{format}</p>
+                              <span className="rounded-full border border-border px-2 py-0.5 text-[0.65rem] text-muted-foreground">
+                                Slot {i + 1}
+                              </span>
+                            </div>
+                          </TiltCard>
+                        </Reveal>
+                      ))}
+                  </div>
                 ))}
               </div>
             </div>
