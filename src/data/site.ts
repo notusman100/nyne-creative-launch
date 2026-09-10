@@ -41,20 +41,20 @@ export const stats = [
   { value: null, suffix: "", label: "Worldwide Client Base", text: "Global" },
 ] as const;
 
-export const clients = [
-  "Shimmerwali",
-  "Take the Nerd Out",
-  "HyperHero",
-  "TCTV",
-  "ElitismTV",
-  "Poke Haven Collects",
-  "Dr. Danial Olaiya — The Fly Doctor",
-  "Operations Ouch",
-  "CBBC",
-  "Long Game of Wealth",
-  "Open Slot",
-  "Open Slot",
-  "Open Slot",
+export const clients: { name: string; logo?: string }[] = [
+  { name: "Shimmerwali", logo: shimmerwaliLogo.url },
+  { name: "Take the Nerd Out", logo: takeTheNerdOutLogo.url },
+  { name: "HyperHero", logo: hyperheroLogo.url },
+  { name: "TCTV", logo: tctvLogo.url },
+  { name: "ElitismTV", logo: elitismtvLogo.url },
+  { name: "Poke Haven Collects", logo: pokeHavenLogo.url },
+  { name: "Dr. Danial Olaiya — The Fly Doctor" },
+  { name: "Operations Ouch", logo: operationOuchLogo.url },
+  { name: "CBBC", logo: cbbcLogo.url },
+  { name: "Long Game of Wealth", logo: longGameOfWealthLogo.url },
+  { name: "Open Slot" },
+  { name: "Open Slot" },
+  { name: "Open Slot" },
 ];
 
 export const faqs = [
