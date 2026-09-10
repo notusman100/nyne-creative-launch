@@ -158,7 +158,7 @@ function Contact() {
                   <div className="flex flex-col gap-6 sm:flex-row">
                     <Headshot
                       name={p.name}
-                      src={headshots[p.name]}
+                      src={headshots[p.name] ?? null}
                       className="h-56 w-full shrink-0 sm:h-64 sm:w-52"
                     />
                     <div>
@@ -186,7 +186,7 @@ function Contact() {
                   <div className="flex items-center gap-4">
                     <Headshot
                       name={m.name}
-                      src={headshots[m.name]}
+                      src={headshots[m.name] ?? null}
                       className="h-16 w-16 shrink-0 rounded-full"
                     />
                     <div>
