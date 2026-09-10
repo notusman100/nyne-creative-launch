@@ -1,3 +1,13 @@
+import shimmerwaliLogo from "@/assets/Shimmerwali.jpeg.asset.json";
+import takeTheNerdOutLogo from "@/assets/Take_the_Nerd_out.jpg.asset.json";
+import hyperheroLogo from "@/assets/hyperhero.jpg.asset.json";
+import tctvLogo from "@/assets/Tradingcardtv.jpg.asset.json";
+import elitismtvLogo from "@/assets/Elitismtv.jpg.asset.json";
+import pokeHavenLogo from "@/assets/pokehavencollects.jpg.asset.json";
+import operationOuchLogo from "@/assets/Operation_Ouch.jpeg.asset.json";
+import cbbcLogo from "@/assets/images_3.jpeg.asset.json";
+import longGameOfWealthLogo from "@/assets/Long_Game_of_Wealth.jpg.asset.json";
+
 export const site = {
   name: "Nyne Inc.",
   legalName: "Nyne Incorporation",
