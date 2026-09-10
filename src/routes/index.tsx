@@ -5,6 +5,7 @@ import { Icon3D } from "@/components/Icon3D";
 import { AmbientShapes, HeroShapes, Parallax, Reveal } from "@/components/Parallax";
 import { EmbedSlot, ImageSlot } from "@/components/Placeholder";
 import { TiltCard } from "@/components/TiltCard";
+import { FloatingThreeAccents } from "@/components/FloatingThreeAccents";
 import { clients, faqs, services, site, stats } from "@/data/site";
 
 export const Route = createFileRoute("/")({
@@ -220,7 +221,7 @@ function Home() {
 
       {/* STATS */}
       <section className="relative border-b border-border">
-        <AmbientShapes />
+        <FloatingThreeAccents variant="stats" />
         <div className="relative mx-auto max-w-[88rem] px-5 py-16 md:py-20 lg:px-8">
           <SectionHead eyebrow="The receipts" title="Volume, handled." />
           <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">

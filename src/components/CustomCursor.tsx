@@ -1,72 +1,82 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
- * Custom cursor: a small gradient dot with a trailing ring that grows and
- * softens over interactive elements. Disabled entirely on touch/coarse pointers.
+ * Site-wide luminous pointer ring. It mounts once at the root and is disabled
+ * entirely on touch/coarse pointers.
  */
 export function CustomCursor() {
-  const dot = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
-  const [active, setActive] = useState(false);
 
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    if (!fine) return;
-    setEnabled(true);
+    const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (!pointer.matches) return;
     document.documentElement.classList.add("cursor-enabled");
 
-    let x = window.innerWidth / 2;
-    let y = window.innerHeight / 2;
-    let rx = x;
-    let ry = y;
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
     let raf = 0;
+    let visible = false;
 
-    const onMove = (e: MouseEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      const el = e.target as HTMLElement | null;
-      setActive(
-        !!el?.closest?.('a, button, input, textarea, select, [role="button"], [data-cursor]'),
+    const setInteractive = (active: boolean) => {
+      ring.current?.toggleAttribute("data-active", active);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!visible) {
+        currentX = targetX;
+        currentY = targetY;
+        visible = true;
+        ring.current?.setAttribute("data-visible", "true");
+      }
+      const target = event.target instanceof Element ? event.target : null;
+      setInteractive(
+        Boolean(
+          target?.closest(
+            'a, button, input, textarea, select, summary, [role="button"], [data-cursor]',
+          ),
+        ),
       );
     };
 
+    const onLeave = () => ring.current?.removeAttribute("data-visible");
+    const onEnter = () => {
+      visible = true;
+      ring.current?.setAttribute("data-visible", "true");
+    };
+    const onDown = () => ring.current?.setAttribute("data-pressed", "true");
+    const onUp = () => ring.current?.removeAttribute("data-pressed");
+
     const loop = () => {
-      rx += (x - rx) * 0.16;
-      ry += (y - ry) * 0.16;
-      if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+      currentX += (targetX - currentX) * 0.22;
+      currentY += (targetY - currentY) * 0.22;
+      ring.current?.style.setProperty("--cursor-x", `${currentX}px`);
+      ring.current?.style.setProperty("--cursor-y", `${currentY}px`);
       raf = requestAnimationFrame(loop);
     };
 
-    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("mouseleave", onLeave);
+    document.documentElement.addEventListener("mouseenter", onEnter);
+    window.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
     raf = requestAnimationFrame(loop);
 
     return () => {
-      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
+      document.documentElement.removeEventListener("mouseenter", onEnter);
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
       cancelAnimationFrame(raf);
       document.documentElement.classList.remove("cursor-enabled");
     };
   }, []);
 
-  if (!enabled) return null;
-
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[9999]">
-      <div
-        ref={ring}
-        className="absolute -left-5 -top-5 h-10 w-10 rounded-full border border-primary-glow/70 transition-[width,height,opacity,margin] duration-200 ease-out"
-        style={
-          active
-            ? { width: 60, height: 60, marginLeft: -10, marginTop: -10, opacity: 0.9 }
-            : { opacity: 0.5 }
-        }
-      />
-      <div
-        ref={dot}
-        className="bg-brand-gradient absolute -left-1 -top-1 h-2 w-2 rounded-full"
-        style={active ? { opacity: 0.4 } : { opacity: 1 }}
-      />
-    </div>
+    <div ref={ring} aria-hidden data-custom-cursor className="custom-cursor-ring" />
   );
 }
