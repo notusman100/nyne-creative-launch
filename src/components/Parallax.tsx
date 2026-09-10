@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import heroShapes from "@/assets/hero-shapes.png";
 import orb from "@/assets/orb.png";
+import { FloatingThreeAccents } from "./FloatingThreeAccents";
 
 /** Translates its children vertically as the page scrolls. */
 export function Parallax({
@@ -48,46 +49,7 @@ export function Parallax({
 
 /** Big floating 3D composition for the home hero, reactive to cursor. */
 export function HeroShapes() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    const onMove = (e: MouseEvent) => {
-      const el = ref.current;
-      if (!el) return;
-      const dx = e.clientX / window.innerWidth - 0.5;
-      const dy = e.clientY / window.innerHeight - 0.5;
-      el.style.transform = `translate3d(${dx * 34}px, ${dy * 28}px, 0)`;
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute -right-24 -top-16 h-[42rem] w-[42rem] rounded-full bg-primary/25 blur-[130px]" />
-      <div className="absolute -left-32 top-40 h-[30rem] w-[30rem] rounded-full bg-primary-deep/30 blur-[120px]" />
-      <Parallax speed={0.22} className="absolute inset-0">
-        <div ref={ref} className="transition-transform duration-500 ease-out">
-          <img
-            src={heroShapes}
-            alt=""
-            width={1536}
-            height={1536}
-            className="animate-float absolute -right-24 -top-20 w-[26rem] max-w-[80vw] opacity-60 md:-right-16 md:w-[34rem]"
-          />
-          <img
-            src={orb}
-            alt=""
-            width={768}
-            height={768}
-            loading="lazy"
-            className="animate-float absolute -left-14 top-[72%] w-28 opacity-45 [animation-delay:-5s] md:w-40"
-          />
-        </div>
-      </Parallax>
-    </div>
-  );
+  return <FloatingThreeAccents variant="hero" />;
 }
 
 /** Softer background accents for interior sections. */

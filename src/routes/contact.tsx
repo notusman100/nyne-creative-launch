@@ -5,6 +5,7 @@ import { Icon3D } from "@/components/Icon3D";
 import { AmbientShapes, Reveal } from "@/components/Parallax";
 import { Headshot } from "@/components/Placeholder";
 import { TiltCard } from "@/components/TiltCard";
+import { FloatingThreeAccents } from "@/components/FloatingThreeAccents";
 import { leadership, site, team } from "@/data/site";
 import abdulHadiAsset from "@/assets/Abdul_Hadi.png.asset.json";
 import afnanAsset from "@/assets/Afnan.jpeg.asset.json";
@@ -145,7 +146,7 @@ function Contact() {
   return (
     <div className="overflow-hidden">
       <section className="relative border-b border-border">
-        <AmbientShapes />
+        <FloatingThreeAccents variant="team" />
         <div className="relative mx-auto max-w-[88rem] px-5 pb-16 pt-14 md:pt-20 lg:px-8">
           <p className="eyebrow">Leadership</p>
           <h1 className="mt-4 max-w-4xl text-5xl md:text-7xl">
@@ -175,7 +176,7 @@ function Contact() {
       </section>
 
       <section className="relative border-b border-border">
-        <AmbientShapes />
+        <FloatingThreeAccents variant="team" />
         <div className="relative mx-auto max-w-[88rem] px-5 py-16 lg:px-8">
           <p className="eyebrow">Team leads</p>
           <h2 className="mt-3 text-4xl md:text-5xl">Six specialists, six benches.</h2>
