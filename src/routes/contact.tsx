@@ -6,6 +6,14 @@ import { AmbientShapes, Reveal } from "@/components/Parallax";
 import { Headshot } from "@/components/Placeholder";
 import { TiltCard } from "@/components/TiltCard";
 import { leadership, site, team } from "@/data/site";
+import abdulHadiAsset from "@/assets/Abdul_Hadi.png.asset.json";
+import afnanAsset from "@/assets/Afnan.jpeg.asset.json";
+import anusAsset from "@/assets/Anus.jpeg.asset.json";
+import hamzaAsset from "@/assets/Hamza.jpeg.asset.json";
+import haziqAsset from "@/assets/Haziq.jpeg.asset.json";
+import rohaanAsset from "@/assets/Rohaan.jpeg.asset.json";
+import usmanAsset from "@/assets/Usman.png.asset.json";
+import wakeelAsset from "@/assets/Wakeel.jpeg.asset.json";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -30,6 +38,17 @@ export const Route = createFileRoute("/contact")({
 
 const fieldClass =
   "w-full rounded-xl border border-input bg-surface/70 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary-glow";
+
+const headshots: Record<string, string> = {
+  "Usman Aamir Siddiqui": usmanAsset.url,
+  "Abdul Hadi": abdulHadiAsset.url,
+  Afnan: afnanAsset.url,
+  Hamza: hamzaAsset.url,
+  Anus: anusAsset.url,
+  Haziq: haziqAsset.url,
+  Wakeel: wakeelAsset.url,
+  Rohaan: rohaanAsset.url,
+};
 
 function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -137,7 +156,11 @@ function Contact() {
               <Reveal key={p.name} delay={i * 90}>
                 <TiltCard strength={8} className="h-full p-6 md:p-8">
                   <div className="flex flex-col gap-6 sm:flex-row">
-                    <Headshot name={p.name} className="h-56 w-full shrink-0 sm:h-64 sm:w-52" />
+                    <Headshot
+                      name={p.name}
+                      src={headshots[p.name] ?? null}
+                      className="h-56 w-full shrink-0 sm:h-64 sm:w-52"
+                    />
                     <div>
                       <h2 className="text-3xl md:text-4xl">{p.name}</h2>
                       <p className="mt-2 text-sm font-semibold text-primary-glow">{p.role}</p>
@@ -161,7 +184,11 @@ function Contact() {
               <Reveal key={m.name} delay={i * 60}>
                 <TiltCard className="h-full p-5">
                   <div className="flex items-center gap-4">
-                    <Headshot name={m.name} className="h-16 w-16 shrink-0 rounded-full" />
+                    <Headshot
+                      name={m.name}
+                      src={headshots[m.name] ?? null}
+                      className="h-16 w-16 shrink-0 rounded-full"
+                    />
                     <div>
                       <h3 className="text-xl">{m.name}</h3>
                       <p className="text-xs font-semibold text-primary-glow">{m.role}</p>

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import mark from "@/assets/nyne-mark.png";
+import logoAsset from "@/assets/Nyne_Logo-without_background.png.asset.json";
 import { navLinks, site } from "@/data/site";
 
 function SocialIcon({ label }: { label: string }) {
@@ -31,16 +31,13 @@ export function SiteFooter() {
           <div>
             <div className="flex items-center gap-2.5">
               <img
-                src={mark}
+                src={logoAsset.url}
                 alt={`${site.name} logo`}
-                width={512}
-                height={512}
+                width={1619}
+                height={1029}
                 loading="lazy"
-                className="h-9 w-9"
+                className="h-9 w-auto object-contain"
               />
-              <span className="font-display text-lg font-bold tracking-tight">
-                Nyne<span className="text-primary-glow">.</span>
-              </span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               {site.tagline}

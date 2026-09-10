@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import mark from "@/assets/nyne-mark.png";
+import logoAsset from "@/assets/Nyne_Logo-without_background.png.asset.json";
 
 /**
  * Branded intro: the mark glows in while a gradient bar fills, then the veil
@@ -31,15 +31,12 @@ export function IntroLoader() {
     >
       <div className="absolute h-72 w-72 animate-pulse-glow rounded-full bg-primary/30 blur-[90px]" />
       <img
-        src={mark}
+        src={logoAsset.url}
         alt=""
-        width={512}
-        height={512}
-        className="relative h-20 w-20 animate-pulse-glow"
+        width={1619}
+        height={1029}
+        className="relative h-auto w-52 animate-pulse-glow object-contain"
       />
-      <p className="font-display relative mt-6 text-2xl font-bold tracking-tight">
-        Nyne<span className="text-primary-glow">.</span>
-      </p>
       <div className="relative mt-6 h-[3px] w-44 overflow-hidden bg-secondary">
         <span
           className="bg-brand-gradient block h-full origin-left"
