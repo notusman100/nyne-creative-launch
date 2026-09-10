@@ -249,10 +249,19 @@ function Home() {
         <div className="mt-6 flex w-max animate-marquee gap-3">
           {[...clients, ...clients].map((c, i) => (
             <div
-              key={`${c}-${i}`}
+              key={`${c.name}-${i}`}
               className="glass flex h-16 min-w-56 items-center justify-center rounded-xl border border-border px-6"
             >
-              <span className="text-sm font-medium text-muted-foreground">{c}</span>
+              {c.logo ? (
+                <img
+                  src={c.logo}
+                  alt={c.name}
+                  loading="lazy"
+                  className="max-h-12 w-auto max-w-full object-contain"
+                />
+              ) : (
+                <span className="text-sm font-medium text-muted-foreground">{c.name}</span>
+              )}
             </div>
           ))}
         </div>
