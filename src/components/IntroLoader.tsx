@@ -29,7 +29,7 @@ export function IntroLoader() {
         phase === "out" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
-      <div className="relative flex w-full flex-col items-center justify-center">
+      <div className="absolute inset-0 grid place-items-center">
         <div className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 animate-pulse-glow rounded-full bg-primary/30 blur-[90px]" />
         <div className="relative h-[8.75rem] w-56 overflow-hidden sm:h-[9.5rem] sm:w-60">
           <img
@@ -40,12 +40,12 @@ export function IntroLoader() {
             className="intro-logo absolute h-full w-auto max-w-none object-contain"
           />
         </div>
-        <div className="relative mt-5 h-[3px] w-44 overflow-hidden bg-secondary">
-          <span
-            className="bg-brand-gradient block h-full origin-left"
-            style={{ animation: "nyne-load 1.5s cubic-bezier(0.16,1,0.3,1) forwards" }}
-          />
-        </div>
+      </div>
+      <div className="absolute left-1/2 top-[calc(50%+4.75rem)] h-[3px] w-44 -translate-x-1/2 overflow-hidden bg-secondary sm:top-[calc(50%+5.1rem)]">
+        <span
+          className="bg-brand-gradient block h-full origin-left"
+          style={{ animation: "nyne-load 1.5s cubic-bezier(0.16,1,0.3,1) forwards" }}
+        />
       </div>
       <style>{`@keyframes nyne-load{from{transform:scaleX(0)}to{transform:scaleX(1)}}`}</style>
     </div>

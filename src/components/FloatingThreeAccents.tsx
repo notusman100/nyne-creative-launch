@@ -1,5 +1,4 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, MeshTransmissionMaterial } from "@react-three/drei";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
@@ -23,15 +22,17 @@ const layouts: Record<AccentVariant, [number, number, number][]> = {
 
 function GlassShape({ index, position }: { index: number; position: [number, number, number] }) {
   const mesh = useRef<THREE.Mesh>(null);
+  const elapsed = useRef(index * 1.8);
 
-  useFrame(({ clock }, rawDelta) => {
+  useFrame((_, rawDelta) => {
     const object = mesh.current;
     if (!object) return;
     const delta = Math.min(rawDelta, 0.05);
+    elapsed.current += delta;
     const direction = index % 2 === 0 ? 1 : -1;
     object.rotation.x += delta * (0.18 + index * 0.035) * direction;
     object.rotation.y += delta * (0.26 + index * 0.04);
-    object.position.y = position[1] + Math.sin(clock.elapsedTime * 0.55 + index * 1.8) * 0.18;
+    object.position.y = position[1] + Math.sin(elapsed.current * 0.55) * 0.18;
   });
 
   return (
@@ -43,18 +44,17 @@ function GlassShape({ index, position }: { index: number; position: [number, num
       ) : (
         <octahedronGeometry args={[0.95, 0]} />
       )}
-      <MeshTransmissionMaterial
+      <meshPhysicalMaterial
         color="#6C63E0"
-        transmission={0.86}
-        thickness={0.72}
-        roughness={0.16}
-        metalness={0.08}
-        chromaticAberration={0.06}
-        anisotropicBlur={0.12}
-        distortion={0.16}
-        distortionScale={0.2}
-        temporalDistortion={0.08}
-        samples={4}
+        transmission={0.42}
+        thickness={0.8}
+        roughness={0.12}
+        metalness={0.28}
+        clearcoat={1}
+        clearcoatRoughness={0.08}
+        ior={1.4}
+        emissive="#1c1261"
+        emissiveIntensity={0.32}
       />
     </mesh>
   );
@@ -101,21 +101,24 @@ function AccentScene({ variant, compact }: { variant: AccentVariant; compact: bo
       <ambientLight intensity={0.72} color="#b9b5ff" />
       <directionalLight position={[4, 6, 5]} intensity={4.2} color="#ffffff" />
       <pointLight position={[-4, -1, 4]} intensity={20} color="#4B2FD1" distance={11} />
+      <pointLight position={[4, 3, 3]} intensity={14} color="#a6a1ff" distance={9} />
       <group ref={group} scale={compact ? 0.68 : 1}>
         {shapes.map((position, index) => (
-          <GlassShape key={`${variant}-${index}`} index={index} position={position} />
+          <GlassShape
+            key={`${variant}-${index}`}
+            index={index}
+            position={
+              compact
+                ? [
+                    position[0] + (variant === "hero" ? 1.35 : Math.sign(position[0]) * -1.35),
+                    position[1],
+                    position[2],
+                  ]
+                : position
+            }
+          />
         ))}
       </group>
-      <Environment resolution={64}>
-        <Lightformer intensity={3} position={[0, 5, 2]} scale={[8, 8, 1]} />
-        <Lightformer
-          intensity={2}
-          color="#6C63E0"
-          position={[-5, 1, 0]}
-          rotation-y={Math.PI / 2}
-          scale={[12, 2, 1]}
-        />
-      </Environment>
     </>
   );
 }
