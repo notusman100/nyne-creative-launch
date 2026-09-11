@@ -215,7 +215,7 @@ export const team = [
     specialty: "Specializes in motion graphics, AI-generated visuals, and animated overlays",
   },
   {
-    name: "Anus",
+    name: "Annas",
     role: "Team Leader, Long-Form/YouTube Team",
     specialty: "Specializes in long-form storytelling, pacing, and narrative structure",
   },
