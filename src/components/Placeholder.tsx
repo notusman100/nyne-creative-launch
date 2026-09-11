@@ -61,7 +61,10 @@ export function ImageSlot({
   );
 }
 
-/** Duotone-treated headshot placeholder. */
+/**
+ * Duotone-treated headshot. The purple treatment fades away on hover,
+ * revealing the photo in its original colour.
+ */
 export function Headshot({
   name,
   src,
@@ -72,24 +75,24 @@ export function Headshot({
   className?: string;
 }) {
   return (
-    <div className={`relative overflow-hidden rounded-xl bg-surface-2 ${className}`}>
+    <div className={`headshot relative overflow-hidden rounded-xl bg-surface-2 ${className}`}>
       <img
         src={src ?? headshot}
         alt={`${name} — portrait`}
         loading="lazy"
-        className="h-full w-full object-cover opacity-90 mix-blend-luminosity"
+        className="headshot-img h-full w-full object-cover"
       />
       <span
         aria-hidden
-        className="absolute inset-0"
-        style={{ background: "var(--gradient-brand)", opacity: 0.45, mixBlendMode: "color" }}
+        className="headshot-tint absolute inset-0"
+        style={{ background: "var(--gradient-brand)" }}
       />
       <span
         aria-hidden
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to top, color-mix(in oklab, var(--background) 85%, transparent), transparent 60%)",
+            "linear-gradient(to top, color-mix(in oklab, var(--background) 70%, transparent), transparent 62%)",
         }}
       />
     </div>
