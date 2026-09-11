@@ -45,7 +45,7 @@ const headshots: Record<string, string> = {
   "Abdul Hadi": abdulHadiAsset.url,
   Afnan: afnanAsset.url,
   Hamza: hamzaAsset.url,
-  Anus: anusAsset.url,
+  Annas: anusAsset.url,
   Haziq: haziqAsset.url,
   Wakeel: wakeelAsset.url,
   Rohaan: rohaanAsset.url,
