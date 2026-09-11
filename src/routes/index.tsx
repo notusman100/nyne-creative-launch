@@ -6,7 +6,8 @@ import { AmbientShapes, HeroShapes, Parallax, Reveal } from "@/components/Parall
 import { EmbedSlot, ImageSlot } from "@/components/Placeholder";
 import { TiltCard } from "@/components/TiltCard";
 import { FloatingThreeAccents } from "@/components/FloatingThreeAccents";
-import { clients, faqs, services, site, stats } from "@/data/site";
+import { faqs, services, site, stats } from "@/data/site";
+import { clientLogos } from "@/data/clientLogos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
