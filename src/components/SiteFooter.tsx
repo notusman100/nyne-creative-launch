@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/Nyne_Logo-without_background.png.asset.json";
+import logoAsset from "@/assets/nyne-logo.png.asset.json";
 import { navLinks, site } from "@/data/site";
 
 function SocialIcon({ label }: { label: string }) {
@@ -33,10 +33,10 @@ export function SiteFooter() {
               <img
                 src={logoAsset.url}
                 alt={`${site.name} logo`}
-                width={1619}
-                height={1029}
+                width={1264}
+                height={257}
                 loading="lazy"
-                className="h-9 w-auto object-contain"
+                className="block h-8 w-auto object-contain"
               />
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">

@@ -248,12 +248,20 @@ function Home() {
       <section className="relative overflow-hidden border-b border-border py-10">
         <p className="eyebrow mx-auto max-w-[88rem] px-5 lg:px-8">Trusted by teams like</p>
         <div className="mt-6 flex w-max animate-marquee gap-3">
-          {[...clients, ...clients].map((c, i) => (
+          {[...clientLogos, ...clientLogos].map((c, i) => (
             <div
-              key={`${c}-${i}`}
-              className="glass flex h-16 min-w-56 items-center justify-center rounded-xl border border-border px-6"
+              key={`${c.name}-${i}`}
+              className="glass flex h-16 shrink-0 items-center gap-3 rounded-full border border-border px-5"
             >
-              <span className="text-sm font-medium text-muted-foreground">{c}</span>
+              <img
+                src={c.src}
+                alt={`${c.name} logo`}
+                loading="lazy"
+                className="h-10 w-10 shrink-0 rounded-full object-cover"
+              />
+              <span className="whitespace-nowrap text-sm font-medium text-foreground/90">
+                {c.name}
+              </span>
             </div>
           ))}
         </div>
