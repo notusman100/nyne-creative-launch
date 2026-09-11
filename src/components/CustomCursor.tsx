@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Site-wide luminous pointer ring. It mounts once at the root and is disabled
- * entirely on touch/coarse pointers.
+ * Site-wide luminous pointer ring. Position is written straight from the
+ * pointer event for real-time tracking; disabled on touch/coarse pointers.
  */
 export function CustomCursor() {
   const ring = useRef<HTMLDivElement>(null);
@@ -12,58 +12,37 @@ export function CustomCursor() {
     if (!pointer.matches) return;
     document.documentElement.classList.add("cursor-enabled");
 
-    let targetX = window.innerWidth / 2;
-    let targetY = window.innerHeight / 2;
-    let currentX = targetX;
-    let currentY = targetY;
-    let raf = 0;
-    let visible = false;
+    const el = ring.current;
+    if (!el) return;
 
-    const setInteractive = (active: boolean) => {
-      ring.current?.toggleAttribute("data-active", active);
+    const place = (x: number, y: number) => {
+      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
     };
 
     const onMove = (event: PointerEvent) => {
-      targetX = event.clientX;
-      targetY = event.clientY;
-      if (!visible) {
-        currentX = targetX;
-        currentY = targetY;
-        visible = true;
-        ring.current?.setAttribute("data-visible", "true");
+      place(event.clientX, event.clientY);
+      if (el.getAttribute("data-visible") !== "true") {
+        el.setAttribute("data-visible", "true");
       }
       const target = event.target instanceof Element ? event.target : null;
-      setInteractive(
-        Boolean(
-          target?.closest(
-            'a, button, input, textarea, select, summary, [role="button"], [data-cursor]',
-          ),
+      const interactive = Boolean(
+        target?.closest(
+          'a, button, input, textarea, select, summary, [role="button"], [data-cursor]',
         ),
       );
+      el.toggleAttribute("data-active", interactive);
     };
 
-    const onLeave = () => ring.current?.removeAttribute("data-visible");
-    const onEnter = () => {
-      visible = true;
-      ring.current?.setAttribute("data-visible", "true");
-    };
-    const onDown = () => ring.current?.setAttribute("data-pressed", "true");
-    const onUp = () => ring.current?.removeAttribute("data-pressed");
-
-    const loop = () => {
-      currentX += (targetX - currentX) * 0.22;
-      currentY += (targetY - currentY) * 0.22;
-      ring.current?.style.setProperty("--cursor-x", `${currentX}px`);
-      ring.current?.style.setProperty("--cursor-y", `${currentY}px`);
-      raf = requestAnimationFrame(loop);
-    };
+    const onLeave = () => el.removeAttribute("data-visible");
+    const onEnter = () => el.setAttribute("data-visible", "true");
+    const onDown = () => el.setAttribute("data-pressed", "true");
+    const onUp = () => el.removeAttribute("data-pressed");
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     document.documentElement.addEventListener("mouseenter", onEnter);
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
-    raf = requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener("pointermove", onMove);
@@ -71,7 +50,6 @@ export function CustomCursor() {
       document.documentElement.removeEventListener("mouseenter", onEnter);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
-      cancelAnimationFrame(raf);
       document.documentElement.classList.remove("cursor-enabled");
     };
   }, []);

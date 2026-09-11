@@ -210,32 +210,32 @@
 }
 
 .custom-cursor-ring {
-  --cursor-x: -100px;
-  --cursor-y: -100px;
   pointer-events: none;
   position: fixed;
   left: 0;
   top: 0;
   z-index: 9999;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
+  margin: 0;
   border: 2px solid var(--primary-glow);
   border-radius: 999px;
   opacity: 0;
   background: color-mix(in oklab, var(--primary) 9%, transparent);
   box-shadow:
-    0 0 10px color-mix(in oklab, var(--primary-glow) 85%, transparent),
-    0 0 25px color-mix(in oklab, var(--primary) 65%, transparent),
-    inset 0 0 8px color-mix(in oklab, var(--primary-glow) 35%, transparent);
-  transform: translate3d(var(--cursor-x), var(--cursor-y), 0) translate(-50%, -50%);
+    0 0 8px color-mix(in oklab, var(--primary-glow) 80%, transparent),
+    0 0 18px color-mix(in oklab, var(--primary) 55%, transparent);
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
   transition:
-    width 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    height 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease,
-    opacity 120ms ease;
-  will-change: transform, width, height;
+    width 120ms ease-out,
+    height 120ms ease-out,
+    border-color 120ms ease-out,
+    background-color 120ms ease-out,
+    box-shadow 120ms ease-out,
+    opacity 100ms ease-out;
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: layout style paint;
 }
 
 .custom-cursor-ring[data-visible="true"] {
@@ -243,14 +243,13 @@
 }
 
 .custom-cursor-ring[data-active] {
-  width: 58px;
-  height: 58px;
+  width: 56px;
+  height: 56px;
   border-color: var(--foreground);
   background: color-mix(in oklab, var(--primary) 18%, transparent);
   box-shadow:
-    0 0 14px color-mix(in oklab, var(--primary-glow) 100%, transparent),
-    0 0 38px color-mix(in oklab, var(--primary) 90%, transparent),
-    inset 0 0 14px color-mix(in oklab, var(--primary-glow) 45%, transparent);
+    0 0 12px color-mix(in oklab, var(--primary-glow) 95%, transparent),
+    0 0 28px color-mix(in oklab, var(--primary) 80%, transparent);
 }
 
 .custom-cursor-ring[data-pressed] {
@@ -265,10 +264,31 @@
 }
 
 .intro-logo {
-  left: 50%;
-  top: 50%;
-  transform: translate(-39.1%, -87.5%);
+  height: auto;
   animation: nyne-logo-in 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------- Headshot duotone + hover colour reveal ---------- */
+
+.headshot-img {
+  filter: grayscale(100%) contrast(1.08) brightness(0.95);
+  transition: filter 0.35s ease;
+}
+
+.headshot-tint {
+  opacity: 0.5;
+  mix-blend-mode: color;
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .headshot:hover .headshot-img {
+    filter: none;
+  }
+
+  .headshot:hover .headshot-tint {
+    opacity: 0;
+  }
 }
 
 /* ---------- Motion ---------- */
@@ -319,12 +339,12 @@
   from {
     opacity: 0;
     filter: drop-shadow(0 0 0 transparent);
-    transform: translate(-39.1%, -87.5%) scale(0.92);
+    transform: scale(0.92);
   }
   to {
     opacity: 1;
     filter: drop-shadow(0 0 22px color-mix(in oklab, var(--primary-glow) 72%, transparent));
-    transform: translate(-39.1%, -87.5%) scale(1);
+    transform: scale(1);
   }
 }
 

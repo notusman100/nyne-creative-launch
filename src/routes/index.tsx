@@ -6,7 +6,8 @@ import { AmbientShapes, HeroShapes, Parallax, Reveal } from "@/components/Parall
 import { EmbedSlot, ImageSlot } from "@/components/Placeholder";
 import { TiltCard } from "@/components/TiltCard";
 import { FloatingThreeAccents } from "@/components/FloatingThreeAccents";
-import { clients, faqs, services, site, stats } from "@/data/site";
+import { faqs, services, site, stats } from "@/data/site";
+import { clientLogos } from "@/data/clientLogos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -248,12 +249,20 @@ function Home() {
       <section className="relative overflow-hidden border-b border-border py-10">
         <p className="eyebrow mx-auto max-w-[88rem] px-5 lg:px-8">Trusted by teams like</p>
         <div className="mt-6 flex w-max animate-marquee gap-3">
-          {[...clients, ...clients].map((c, i) => (
+          {[...clientLogos, ...clientLogos].map((c, i) => (
             <div
-              key={`${c}-${i}`}
-              className="glass flex h-16 min-w-56 items-center justify-center rounded-xl border border-border px-6"
+              key={`${c.name}-${i}`}
+              className="glass flex h-16 shrink-0 items-center gap-3 rounded-full border border-border px-5"
             >
-              <span className="text-sm font-medium text-muted-foreground">{c}</span>
+              <img
+                src={c.src}
+                alt={`${c.name} logo`}
+                loading="lazy"
+                className="h-10 w-10 shrink-0 rounded-full object-cover"
+              />
+              <span className="whitespace-nowrap text-sm font-medium text-foreground/90">
+                {c.name}
+              </span>
             </div>
           ))}
         </div>
@@ -267,6 +276,21 @@ function Home() {
             title="In their words."
             sub="Unedited screenshots straight from client chats and inboxes."
           />
+          <Reveal>
+            <div className="glass neon-edge mt-10 rounded-2xl p-4 shadow-[var(--glow-edge)] md:p-6">
+              <div className="flex flex-wrap items-end justify-between gap-3 px-1 pb-4">
+                <div>
+                  <p className="eyebrow">On camera</p>
+                  <h3 className="mt-2 text-2xl md:text-3xl">Featured video testimonial.</h3>
+                </div>
+                <span className="rounded-full border border-border px-3 py-1 text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
+                  Highlight
+                </span>
+              </div>
+              <EmbedSlot label="Featured Video Testimonial" />
+            </div>
+          </Reveal>
+
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: 10 }, (_, i) => (
               <Reveal key={i} delay={i * 40}>
@@ -275,19 +299,6 @@ function Home() {
                 </TiltCard>
               </Reveal>
             ))}
-          </div>
-
-          <div className="mt-14">
-            <SectionHead eyebrow="On camera" title="Video testimonials." />
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {Array.from({ length: 3 }, (_, i) => (
-                <Reveal key={i} delay={i * 80}>
-                  <TiltCard strength={7} className="p-3">
-                    <EmbedSlot label={`Video Testimonial ${i + 1}`} />
-                  </TiltCard>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </div>
       </section>

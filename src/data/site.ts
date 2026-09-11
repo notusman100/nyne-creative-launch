@@ -162,12 +162,12 @@ export const services: {
 ];
 
 export const niches = [
-  "Short-Form Team",
-  "Motion & AI Visuals Team",
-  "Long-Form/YouTube Team",
-  "Commercial/Ads Team",
-  "Podcast & Talking-Head Team",
-  "Corporate/Brand Video Team",
+  "Short-Form",
+  "Motion & AI Visuals",
+  "Long-Form/YouTube",
+  "Commercial/Ads",
+  "Podcast & Talking-Head",
+  "Corporate/Brand",
 ] as const;
 
 export type Niche = (typeof niches)[number];
