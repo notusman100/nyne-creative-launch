@@ -276,6 +276,21 @@ function Home() {
             title="In their words."
             sub="Unedited screenshots straight from client chats and inboxes."
           />
+          <Reveal>
+            <div className="glass neon-edge mt-10 rounded-2xl p-4 shadow-[var(--glow-edge)] md:p-6">
+              <div className="flex flex-wrap items-end justify-between gap-3 px-1 pb-4">
+                <div>
+                  <p className="eyebrow">On camera</p>
+                  <h3 className="mt-2 text-2xl md:text-3xl">Featured video testimonial.</h3>
+                </div>
+                <span className="rounded-full border border-border px-3 py-1 text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
+                  Highlight
+                </span>
+              </div>
+              <EmbedSlot label="Featured Video Testimonial" />
+            </div>
+          </Reveal>
+
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: 10 }, (_, i) => (
               <Reveal key={i} delay={i * 40}>
@@ -284,19 +299,6 @@ function Home() {
                 </TiltCard>
               </Reveal>
             ))}
-          </div>
-
-          <div className="mt-14">
-            <SectionHead eyebrow="On camera" title="Video testimonials." />
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {Array.from({ length: 3 }, (_, i) => (
-                <Reveal key={i} delay={i * 80}>
-                  <TiltCard strength={7} className="p-3">
-                    <EmbedSlot label={`Video Testimonial ${i + 1}`} />
-                  </TiltCard>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </div>
       </section>
