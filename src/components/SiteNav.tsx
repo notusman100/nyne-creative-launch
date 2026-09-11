@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import logoAsset from "@/assets/Nyne_Logo-without_background.png.asset.json";
+import logoAsset from "@/assets/nyne-logo.png.asset.json";
 import { navLinks, site } from "@/data/site";
 import { ActionLink } from "./Buttons";
 
@@ -23,13 +23,13 @@ export function SiteNav() {
         }`}
       >
         <nav className="mx-auto flex max-w-[88rem] items-center justify-between gap-6 px-5 lg:px-8">
-          <Link to="/" data-cursor className="flex items-center gap-2.5">
+          <Link to="/" data-cursor className="flex shrink-0 items-center">
             <img
               src={logoAsset.url}
               alt={`${site.name} logo`}
-              width={1619}
-              height={1029}
-              className={`w-auto object-contain transition-all duration-500 ${scrolled ? "h-7" : "h-9"}`}
+              width={1264}
+              height={257}
+              className={`block w-auto self-center object-contain transition-[height] duration-500 ${scrolled ? "h-6" : "h-8"}`}
             />
           </Link>
 
