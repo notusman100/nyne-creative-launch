@@ -103,7 +103,19 @@ function AccentScene({ variant, compact }: { variant: AccentVariant; compact: bo
       <pointLight position={[-4, -1, 4]} intensity={20} color="#4B2FD1" distance={11} />
       <group ref={group} scale={compact ? 0.68 : 1}>
         {shapes.map((position, index) => (
-          <GlassShape key={`${variant}-${index}`} index={index} position={position} />
+          <GlassShape
+            key={`${variant}-${index}`}
+            index={index}
+            position={
+              compact
+                ? [
+                    position[0] + (variant === "hero" ? 1.35 : Math.sign(position[0]) * -1.35),
+                    position[1],
+                    position[2],
+                  ]
+                : position
+            }
+          />
         ))}
       </group>
       <Environment resolution={64}>
