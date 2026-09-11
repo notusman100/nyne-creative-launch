@@ -199,7 +199,12 @@
 
 @media (pointer: fine) {
   .cursor-enabled,
-  .cursor-enabled * {
+  .cursor-enabled body,
+  .cursor-enabled a,
+  .cursor-enabled button,
+  .cursor-enabled select,
+  .cursor-enabled [role="button"],
+  .cursor-enabled [data-cursor] {
     cursor: none !important;
   }
 }
