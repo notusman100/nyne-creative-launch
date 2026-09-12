@@ -72,7 +72,7 @@ function Portfolio() {
             <div className="mx-auto max-w-[88rem] px-5 py-14 lg:px-8">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <p className="eyebrow">Team {String(ni + 1).padStart(2, "0")}</p>
+                  <p className="eyebrow">Category {String(ni + 1).padStart(2, "0")}</p>
                   <h2 className="mt-3 text-3xl md:text-4xl">{niche}</h2>
                 </div>
                 <p className="text-xs text-muted-foreground">
