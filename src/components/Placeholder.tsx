@@ -1,4 +1,3 @@
-import headshot from "@/assets/headshot-placeholder.jpg";
 
 /** Swap-ready slot for a Google Drive embed (or any iframe embed). */
 export function EmbedSlot({
@@ -77,7 +76,7 @@ export function Headshot({
   return (
     <div className={`headshot relative overflow-hidden rounded-xl bg-surface-2 ${className}`}>
       <img
-        src={src ?? headshot}
+        src={src ?? "/headshot-placeholder.jpg"}
         alt={`${name} — portrait`}
         loading="lazy"
         className="headshot-img h-full w-full object-cover"

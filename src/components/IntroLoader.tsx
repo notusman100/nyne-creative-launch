@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import logoAsset from "@/assets/nyne-logo.png.asset.json";
 
 /**
  * Branded intro: the mark glows in while a gradient bar fills, then the veil
@@ -31,7 +30,7 @@ export function IntroLoader() {
     >
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 animate-pulse-glow rounded-full bg-primary/30 blur-[90px]" />
       <img
-        src={logoAsset.url}
+        src="/nyne-logo.png"
         alt=""
         width={1264}
         height={257}

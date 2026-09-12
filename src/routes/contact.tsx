@@ -7,14 +7,6 @@ import { Headshot } from "@/components/Placeholder";
 import { TiltCard } from "@/components/TiltCard";
 import { FloatingThreeAccents } from "@/components/FloatingThreeAccents";
 import { leadership, site, team } from "@/data/site";
-import abdulHadiAsset from "@/assets/Abdul_Hadi.png.asset.json";
-import afnanAsset from "@/assets/Afnan.jpeg.asset.json";
-import anusAsset from "@/assets/Anus.jpeg.asset.json";
-import hamzaAsset from "@/assets/Hamza.jpeg.asset.json";
-import haziqAsset from "@/assets/Haziq.jpeg.asset.json";
-import rohaanAsset from "@/assets/Rohaan.jpeg.asset.json";
-import usmanAsset from "@/assets/Usman.png.asset.json";
-import wakeelAsset from "@/assets/Wakeel.jpeg.asset.json";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -41,14 +33,14 @@ const fieldClass =
   "w-full rounded-xl border border-input bg-surface/70 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary-glow";
 
 const headshots: Record<string, string> = {
-  "Usman Aamir Siddiqui": usmanAsset.url,
-  "Abdul Hadi": abdulHadiAsset.url,
-  Afnan: afnanAsset.url,
-  Hamza: hamzaAsset.url,
-  Annas: anusAsset.url,
-  Haziq: haziqAsset.url,
-  Wakeel: wakeelAsset.url,
-  Rohaan: rohaanAsset.url,
+  "Usman Aamir Siddiqui": "/Usman.png",
+  "Abdul Hadi": "/Abdul_Hadi.png",
+  Afnan: "/Afnan.jpeg",
+  Hamza: "/Hamza.jpeg",
+  Annas: "/Anus.jpeg",
+  Haziq: "/Haziq.jpeg",
+  Wakeel: "/Wakeel.jpeg",
+  Rohaan: "/Rohaan.jpeg",
 };
 
 function ContactForm() {
