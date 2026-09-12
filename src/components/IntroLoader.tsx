@@ -35,9 +35,9 @@ export function IntroLoader() {
         alt=""
         width={1264}
         height={257}
-        className="intro-logo relative w-56 max-w-[70vw] sm:w-64"
+        className="intro-logo absolute left-1/2 top-1/2 w-56 max-w-[70vw] sm:w-64"
       />
-      <div className="relative mt-10 h-[3px] w-44 overflow-hidden bg-secondary">
+      <div className="absolute left-1/2 top-[calc(50%+5.5rem)] h-[3px] w-44 -translate-x-1/2 overflow-hidden bg-secondary">
         <span
           className="bg-brand-gradient block h-full origin-left"
           style={{ animation: "nyne-load 1.5s cubic-bezier(0.16,1,0.3,1) forwards" }}
