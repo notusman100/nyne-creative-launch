@@ -350,9 +350,9 @@ function Home() {
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
-              "Short-Form Team — Short-Form Video 1",
-              "Long-Form/YouTube Team — Long-Form Video 1",
-              "Commercial/Ads Team — Short-Form Video 1",
+              "Short-Form — Short-Form Video 1",
+              "Long-Form/YouTube — Long-Form Video 1",
+              "Commercial/Ads — Short-Form Video 1",
             ].map((label, i) => (
               <Reveal key={label} delay={i * 80}>
                 <TiltCard strength={9} className="p-3">
