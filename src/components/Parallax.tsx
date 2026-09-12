@@ -56,7 +56,7 @@ export function AmbientShapes({ dense = false }: { dense?: boolean }) {
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <Parallax speed={0.1} className="absolute inset-0">
         <img
-          src={"/orb.png"}
+          src="/orb.png"
           alt=""
           width={768}
           height={768}
@@ -64,7 +64,7 @@ export function AmbientShapes({ dense = false }: { dense?: boolean }) {
           className="animate-float absolute -left-16 top-4 w-40 opacity-40 md:w-56"
         />
         <img
-          src={"/hero-shapes.png"}
+          src="/hero-shapes.png"
           alt=""
           width={1536}
           height={1536}
