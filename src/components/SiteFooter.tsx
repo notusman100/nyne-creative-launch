@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import logoAsset from "@/assets/nyne-logo.png.asset.json";
 import { navLinks, site } from "@/data/site";
 
 function SocialIcon({ label }: { label: string }) {
@@ -31,7 +30,7 @@ export function SiteFooter() {
           <div>
             <div className="flex items-center gap-2.5">
               <img
-                src={logoAsset.url}
+                src="/nyne-logo.png"
                 alt={`${site.name} logo`}
                 width={1264}
                 height={257}
