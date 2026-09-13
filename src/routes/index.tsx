@@ -27,9 +27,19 @@ export const Route = createFileRoute("/")({
         content:
           "One partner for editing, design, strategy, and automation — for brands and agencies alike.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:url",
+        content: "https://nyne-creative-powerhouse.lovable.app/",
+      },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://nyne-creative-powerhouse.lovable.app/",
+      },
+    ],
   }),
   component: Home,
 });
@@ -241,7 +251,7 @@ function Home() {
               <Reveal key={index} delay={index * 70}>
                 <div className="glass neon-edge rounded-2xl p-3 shadow-[var(--glow-edge)] md:p-4">
                   <EmbedSlot
-                    label={`Video Testimonial ${index + 1}`}
+                    label={`[PLACEHOLDER: Video Testimonial ${index + 1}]`}
                     aspect="9 / 16"
                   />
                 </div>

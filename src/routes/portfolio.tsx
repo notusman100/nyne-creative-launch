@@ -20,9 +20,19 @@ export const Route = createFileRoute("/portfolio")({
         property: "og:description",
         content: "A versatile body of long-form and short-form work, filterable by category.",
       },
-      { property: "og:url", content: "/portfolio" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:url",
+        content: "https://nyne-creative-powerhouse.lovable.app/portfolio",
+      },
     ],
-    links: [{ rel: "canonical", href: "/portfolio" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://nyne-creative-powerhouse.lovable.app/portfolio",
+      },
+    ],
   }),
   component: Portfolio,
 });

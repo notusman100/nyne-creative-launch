@@ -20,9 +20,19 @@ export const Route = createFileRoute("/services")({
         content:
           "Video editing, design, strategy and automation — direct for brands, white-label for agencies.",
       },
-      { property: "og:url", content: "/services" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:url",
+        content: "https://nyne-creative-powerhouse.lovable.app/services",
+      },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://nyne-creative-powerhouse.lovable.app/services",
+      },
+    ],
   }),
   component: Services,
 });
