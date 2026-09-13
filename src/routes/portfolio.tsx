@@ -13,12 +13,12 @@ export const Route = createFileRoute("/portfolio")({
       {
         name: "description",
         content:
-          "Browse Nyne Inc.'s video editing portfolio across six specialist teams: short-form, motion and AI visuals, long-form/YouTube, commercial ads, podcast and corporate brand video.",
+          "Browse Nyne Inc.'s versatile video editing portfolio across short-form, motion and AI visuals, long-form, commercials, podcasts, and corporate brand video.",
       },
       { property: "og:title", content: "Portfolio — Nyne Inc." },
       {
         property: "og:description",
-        content: "Six specialist editing teams. Long-form and short-form work, filterable by niche.",
+        content: "A versatile body of long-form and short-form work, filterable by category.",
       },
       { property: "og:url", content: "/portfolio" },
     ],
@@ -38,11 +38,12 @@ function Portfolio() {
         <div className="relative mx-auto max-w-[88rem] px-5 pb-14 pt-14 md:pt-20 lg:px-8">
           <p className="eyebrow">Portfolio</p>
           <h1 className="mt-4 max-w-4xl text-5xl md:text-7xl">
-            Six teams. <span className="text-gradient">One standard of finish.</span>
+            Work That <span className="text-gradient">Speaks for Itself</span>
           </h1>
           <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-            Each specialist team below shows two long-form and two short-form examples. Filter by
-            niche to see the work closest to yours.
+            Explore the range of our editing capabilities, from fast-moving social content to
+            polished campaigns and long-form stories. Filter by category to see the work closest to
+            yours.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2">
