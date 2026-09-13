@@ -16,9 +16,19 @@ export const Route = createFileRoute("/terms")({
         property: "og:description",
         content: "Website use, client agreements, and limitation of liability.",
       },
-      { property: "og:url", content: "/terms" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:url",
+        content: "https://nyne-creative-powerhouse.lovable.app/terms",
+      },
     ],
-    links: [{ rel: "canonical", href: "/terms" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://nyne-creative-powerhouse.lovable.app/terms",
+      },
+    ],
   }),
   component: Terms,
 });

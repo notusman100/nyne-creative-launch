@@ -16,9 +16,19 @@ export const Route = createFileRoute("/privacy")({
         property: "og:description",
         content: "What we collect, how we use it, and how to request deletion.",
       },
-      { property: "og:url", content: "/privacy" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      {
+        property: "og:url",
+        content: "https://nyne-creative-powerhouse.lovable.app/privacy",
+      },
     ],
-    links: [{ rel: "canonical", href: "/privacy" }],
+    links: [
+      {
+        rel: "canonical",
+        href: "https://nyne-creative-powerhouse.lovable.app/privacy",
+      },
+    ],
   }),
   component: Privacy,
 });

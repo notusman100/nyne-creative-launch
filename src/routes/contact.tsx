@@ -159,35 +159,35 @@ function Contact() {
               <div>
                 <p className="eyebrow">Prefer a conversation?</p>
                 <h2 className="mt-3 text-4xl md:text-5xl">Choose the fastest way in.</h2>
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-                We don't publish fixed pricing — contact us for a custom quote and we'll scope it
-                around your volume and turnaround.
-              </p>
+                <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                  We don't publish fixed pricing — contact us for a custom quote and we'll scope it
+                  around your volume and turnaround.
+                </p>
 
-              <div className="mt-8 grid gap-3">
-                <TiltCard strength={6} className="flex items-center gap-4 p-5">
-                  <Icon3D shape="torus" size={40} />
-                  <div className="flex-1">
-                    <p className="font-display text-lg font-semibold tracking-tight">Book a Call</p>
-                    <p className="text-xs text-muted-foreground">30 minutes on Calendly</p>
-                  </div>
-                  <ActionLink href={site.calendly} size="sm">
-                    Book
-                  </ActionLink>
-                </TiltCard>
-                <TiltCard strength={6} className="flex items-center gap-4 p-5">
-                  <Icon3D shape="spark" size={40} />
-                  <div className="flex-1">
-                    <p className="font-display text-lg font-semibold tracking-tight">
-                      Message us on WhatsApp
-                    </p>
-                    <p className="text-xs text-muted-foreground">{site.whatsappNumber}</p>
-                  </div>
-                  <ActionLink href={site.whatsapp} size="sm" variant="outline">
-                    Message
-                  </ActionLink>
-                </TiltCard>
-              </div>
+                <div className="mt-8 grid gap-3">
+                  <TiltCard strength={6} className="flex items-center gap-4 p-5">
+                    <Icon3D shape="torus" size={40} />
+                    <div className="flex-1">
+                      <p className="font-display text-lg font-semibold tracking-tight">Book a Call</p>
+                      <p className="text-xs text-muted-foreground">30 minutes on Calendly</p>
+                    </div>
+                    <ActionLink href={site.calendly} size="sm">
+                      Book
+                    </ActionLink>
+                  </TiltCard>
+                  <TiltCard strength={6} className="flex items-center gap-4 p-5">
+                    <Icon3D shape="spark" size={40} />
+                    <div className="flex-1">
+                      <p className="font-display text-lg font-semibold tracking-tight">
+                        Message us on WhatsApp
+                      </p>
+                      <p className="text-xs text-muted-foreground">{site.whatsappNumber}</p>
+                    </div>
+                    <ActionLink href={site.whatsapp} size="sm" variant="outline">
+                      Message
+                    </ActionLink>
+                  </TiltCard>
+                </div>
                 <p className="mt-6 text-xs text-muted-foreground">
                   {site.email} · {site.hq}
                 </p>
