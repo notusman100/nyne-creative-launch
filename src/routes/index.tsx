@@ -6,7 +6,7 @@ import { AmbientShapes, HeroShapes, Parallax, Reveal } from "@/components/Parall
 import { EmbedSlot, ImageSlot } from "@/components/Placeholder";
 import { TiltCard } from "@/components/TiltCard";
 import { FloatingThreeAccents } from "@/components/FloatingThreeAccents";
-import { faqs, services, site, stats } from "@/data/site";
+import { services, site, stats } from "@/data/site";
 import { clientLogos } from "@/data/clientLogos";
 
 export const Route = createFileRoute("/")({
@@ -83,46 +83,6 @@ function CountUp({ to, suffix }: { to: number; suffix: string }) {
       {value.toLocaleString()}
       {suffix}
     </span>
-  );
-}
-
-function Faq() {
-  const [open, setOpen] = useState<number | null>(0);
-  return (
-    <div className="mt-10 divide-y divide-border border-y border-border">
-      {faqs.map((f, i) => (
-        <div key={f.q}>
-          <button
-            type="button"
-            data-cursor
-            aria-expanded={open === i}
-            onClick={() => setOpen(open === i ? null : i)}
-            className="flex w-full items-center gap-4 py-5 text-left"
-          >
-            <Icon3D shape={i % 2 ? "prism" : "sphere"} size={28} />
-            <span className="font-display flex-1 text-lg font-semibold tracking-tight md:text-xl">
-              {f.q}
-            </span>
-            <span
-              className={`text-primary-glow transition-transform duration-300 ${open === i ? "rotate-45" : ""}`}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                <path d="M11 5h2v14h-2z" />
-                <path d="M5 11h14v2H5z" />
-              </svg>
-            </span>
-          </button>
-          <div
-            className="grid overflow-hidden transition-all duration-400 ease-out"
-            style={{ gridTemplateRows: open === i ? "1fr" : "0fr" }}
-          >
-            <p className="min-h-0 pb-5 pl-12 pr-8 text-sm leading-relaxed text-muted-foreground">
-              {f.a}
-            </p>
-          </div>
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -276,20 +236,18 @@ function Home() {
             title="In their words."
             sub="Unedited screenshots straight from client chats and inboxes."
           />
-          <Reveal>
-            <div className="glass neon-edge mt-10 rounded-2xl p-4 shadow-[var(--glow-edge)] md:p-6">
-              <div className="flex flex-wrap items-end justify-between gap-3 px-1 pb-4">
-                <div>
-                  <p className="eyebrow">On camera</p>
-                  <h3 className="mt-2 text-2xl md:text-3xl">Featured video testimonial.</h3>
+          <div className="mt-10 grid gap-5 sm:grid-cols-3">
+            {Array.from({ length: 3 }, (_, index) => (
+              <Reveal key={index} delay={index * 70}>
+                <div className="glass neon-edge rounded-2xl p-3 shadow-[var(--glow-edge)] md:p-4">
+                  <EmbedSlot
+                    label={`Video Testimonial ${index + 1}`}
+                    aspect="9 / 16"
+                  />
                 </div>
-                <span className="rounded-full border border-border px-3 py-1 text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">
-                  Highlight
-                </span>
-              </div>
-              <EmbedSlot label="Featured Video Testimonial" />
-            </div>
-          </Reveal>
+              </Reveal>
+            ))}
+          </div>
 
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {Array.from({ length: 10 }, (_, i) => (
@@ -342,7 +300,7 @@ function Home() {
             <SectionHead
               eyebrow="Featured work"
               title="A quick look."
-              sub="Six specialist teams, one standard of finish."
+              sub="Six creative disciplines, one confident standard of finish."
             />
             <ActionRoute to="/portfolio" variant="outline">
               Full portfolio
@@ -361,14 +319,6 @@ function Home() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="relative border-b border-border">
-        <div className="mx-auto max-w-[88rem] px-5 py-16 md:py-20 lg:px-8">
-          <SectionHead eyebrow="FAQ" title="Answers, upfront." />
-          <Faq />
         </div>
       </section>
 

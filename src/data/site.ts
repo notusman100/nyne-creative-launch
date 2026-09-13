@@ -19,6 +19,7 @@ export const navLinks = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -198,40 +199,40 @@ export const leadership = [
   },
   {
     name: "Abdul Hadi",
-    role: "Director",
-    bio: "With 5-6 years of hands-on experience in video editing, operations, and team management, Abdul Hadi keeps Nyne Inc running at full speed. He oversees day-to-day editing operations, manages ongoing projects, and leads hiring and onboarding — balancing workload, quality, and growth across multiple teams simultaneously. His ability to juggle editing, operations, and people management in a fast-moving environment has been key to scaling Nyne Inc's delivery without losing quality.",
+    role: "Chief Operating Officer (COO) & Co-Founder",
+    bio: "As Co-Founder and COO, Abdul Hadi brings 5-6 years of hands-on experience in video editing, operations, and team management. He oversees day-to-day editing operations, manages ongoing projects, and leads hiring and onboarding — balancing workload, quality, and growth across multiple teams simultaneously. His ability to juggle editing, operations, and people management in a fast-moving environment has been key to building and scaling Nyne Inc from the ground up.",
   },
 ];
 
 export const team = [
   {
     name: "Afnan",
-    role: "Team Leader, Short-Form Team",
+    role: "Team Leader, Short-Form",
     specialty: "Specializes in Reels/TikTok-style fast-paced social content",
   },
   {
     name: "Hamza",
-    role: "Team Leader, Motion & AI Visuals Team",
+    role: "Team Leader, Motion & AI Visuals",
     specialty: "Specializes in motion graphics, AI-generated visuals, and animated overlays",
   },
   {
-    name: "Annas",
-    role: "Team Leader, Long-Form/YouTube Team",
+    name: "Anus",
+    role: "Team Leader, Long-Form/YouTube",
     specialty: "Specializes in long-form storytelling, pacing, and narrative structure",
   },
   {
     name: "Haziq",
-    role: "Team Leader, Commercial/Ads Team",
+    role: "Team Leader, Commercial/Ads",
     specialty: "Specializes in high-conversion ad edits and commercial campaigns",
   },
   {
     name: "Wakeel",
-    role: "Team Leader, Podcast & Talking-Head Team",
+    role: "Team Leader, Podcast & Talking-Head",
     specialty: "Specializes in podcast cuts, clip extraction, and interview-style editing",
   },
   {
     name: "Rohaan",
-    role: "Team Leader, Corporate/Brand Video Team",
+    role: "Team Leader, Corporate/Brand Video",
     specialty: "Specializes in polished brand videos, case studies, and corporate content",
   },
 ];
