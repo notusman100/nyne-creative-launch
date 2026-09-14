@@ -199,7 +199,7 @@ export const leadership = [
   },
   {
     name: "Abdul Hadi",
-    role: "Chief Operating Officer (COO) & Co-Founder",
+    role: "COO & Co-Founder",
     bio: "As Co-Founder and COO, Abdul Hadi brings 5-6 years of hands-on experience in video editing, operations, and team management. He oversees day-to-day editing operations, manages ongoing projects, and leads hiring and onboarding — balancing workload, quality, and growth across multiple teams simultaneously. His ability to juggle editing, operations, and people management in a fast-moving environment has been key to building and scaling Nyne Inc from the ground up.",
   },
 ];
