@@ -98,7 +98,7 @@ function About() {
                   <Headshot
                     name={person.name}
                     src={headshots[person.name] ?? null}
-                    className="aspect-[4/3] w-full"
+                    className="headshot-leadership aspect-[6/5] w-full"
                   />
                   <div className="pt-6">
                     <h3 className="text-3xl md:text-4xl">{person.name}</h3>
@@ -123,7 +123,7 @@ function About() {
                   <Headshot
                     name={member.name}
                     src={headshots[member.name] ?? null}
-                    className="aspect-[4/3] w-full"
+                    className="headshot-team aspect-[5/4] w-full"
                   />
                   <div className="p-3 pb-2 pt-5">
                     <h3 className="text-2xl">{member.name}</h3>

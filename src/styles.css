@@ -271,8 +271,15 @@
 /* ---------- Headshot duotone + hover colour reveal ---------- */
 
 .headshot-img {
+  object-fit: cover;
+  object-position: center top;
   filter: grayscale(100%) contrast(1.08) brightness(0.95);
   transition: filter 0.35s ease;
+}
+
+.headshot-leadership .headshot-img,
+.headshot-team .headshot-img {
+  object-position: center top;
 }
 
 .headshot-tint {

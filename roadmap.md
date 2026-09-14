@@ -8,3 +8,4 @@
 - [x] Refocus Contact around enquiries and move the FAQ there.
 - [x] Redesign the cursor, testimonial videos, and Portfolio messaging.
 - [x] Verify navigation and all affected pages on desktop and mobile.
+- [x] Correct About-page headshot framing and leadership copy across screen sizes.
